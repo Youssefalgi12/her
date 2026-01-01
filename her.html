@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Farah ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+      transition: background 0.4s ease;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 420px;
+      animation: fadeIn 1.5s ease;
+      transition: transform 0.35s ease;
+    }
+
+    .stretch {
+      transform: scaleX(1.1) scaleY(1.05);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background: white;
+      color: #ff4d6d;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: -10px;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .hidden {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.1rem;
+      white-space: pre-line;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: rgba(255,255,255,0.7);
+      font-size: 20px;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Farah ❤️</h1>
+    <p>
+      I just wanted to make something simple to remind you
+      how special you are to me.
+    </p>
+    <button onclick="handleClick()">Click me 💕</button>
+    <div id="msg" class="hidden">
+      You are my favorite person,
+      my comfort, and my smile.
+      I’m really lucky to have you 🤍
+    </div>
+  </div>
+
+  <script>
+    let clicks = 0;
+
+    function handleClick() {
+      clicks++;
+      showMessage();
+      changeBackground();
+      stretchCard();
+    }
+
+    function showMessage() {
+      const msg = document.getElementById('msg');
+      msg.classList.remove('hidden');
+
+      if (clicks === 1) {
+        msg.innerText = "You are my favorite person 🤍";
+      } else {
+        msg.innerText = "Every click makes me love you more 💖You’re my safe place, Farah.";
+      }
+    }
+
+    function changeBackground() {
+      const colors = [
+        'linear-gradient(135deg, #ff758c, #ff7eb3)',
+        'linear-gradient(135deg, #ff9a9e, #fad0c4)',
+        'linear-gradient(135deg, #fbc2eb, #a6c1ee)'
+      ];
+      document.body.style.background = colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function stretchCard() {
+      const card = document.querySelector('.card');
+      card.classList.add('stretch');
+      setTimeout(() => {
+        card.classList.remove('stretch');
+      }, 350);
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 350);
+  </script>
+</body>
+</html>
